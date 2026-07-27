@@ -25,18 +25,23 @@ const val AGSL_SHADER = """
     uniform float c10r; uniform float c10g; uniform float c10b;
     uniform float c11r; uniform float c11g; uniform float c11b;
 
+    float interleavedGradientNoise(float2 pos) {
+        float3 magic = float3(0.06711056, 0.00583715, 52.9829189);
+        return fract(magic.z * fract(dot(pos, magic.xy)));
+    }
+
     half3 getColor(int i) {
-        if (i == 0) return half3(c0r, c0g, c0b); 
+        if (i == 0) return half3(c0r, c0g, c0b);
         if (i == 1) return half3(c1r, c1g, c1b);
-        if (i == 2) return half3(c2r, c2g, c2b); 
+        if (i == 2) return half3(c2r, c2g, c2b);
         if (i == 3) return half3(c3r, c3g, c3b);
-        if (i == 4) return half3(c4r, c4g, c4b); 
+        if (i == 4) return half3(c4r, c4g, c4b);
         if (i == 5) return half3(c5r, c5g, c5b);
-        if (i == 6) return half3(c6r, c6g, c6b); 
+        if (i == 6) return half3(c6r, c6g, c6b);
         if (i == 7) return half3(c7r, c7g, c7b);
-        if (i == 8) return half3(c8r, c8g, c8b); 
+        if (i == 8) return half3(c8r, c8g, c8b);
         if (i == 9) return half3(c9r, c9g, c9b);
-        if (i == 10) return half3(c10r, c10g, c10b); 
+        if (i == 10) return half3(c10r, c10g, c10b);
         return half3(c11r, c11g, c11b);
     }
 
@@ -47,7 +52,7 @@ const val AGSL_SHADER = """
         int colIndex = int(floor(uv.x * fCols));
         if (colIndex >= columnsCount) { colIndex = columnsCount - 1; }
 
-        float phaseShift = float(colIndex) * 0.15;
+        float phaseShift = (colIndex < 3) ? (float(colIndex) * 0.15) : ((float(colIndex) + 3.5) * 0.15);
         float yPos = fract(uv.y + phaseShift - time * 0.08);
 
         float countFloor = floor(colorCount);
@@ -82,13 +87,13 @@ const val AGSL_SHADER = """
         half3 finalColor = mix(colFloor, colCeil, half(blendCountSmooth));
 
         half luma = half(dot(finalColor, half3(0.2126, 0.7152, 0.0722)));
-        finalColor = mix(half3(luma), finalColor, half(1.35));
+        finalColor = mix(half3(luma), finalColor, half(1.2));
 
         half3 curved = finalColor * finalColor * (half3(3.0) - half3(2.0) * finalColor);
-        finalColor = mix(finalColor, curved, half(0.35));
+        finalColor = mix(finalColor, curved, half(0.2));
 
-        float hash = fract(sin(dot(fragCoord.xy, float2(12.9898, 78.233))) * 43758.5453);
-        half noise = half((hash - 0.5) * 0.08);
+        float ign = interleavedGradientNoise(fragCoord);
+        half noise = half((ign - 0.5) * 0.08);
         finalColor += half3(noise);
 
         return half4(clamp(finalColor, half3(0.0), half3(1.0)), 1.0);
