@@ -16,7 +16,7 @@
 - **语言**: Kotlin
 - **UI 框架**: Jetpack Compose
 - **架构**: Navigation Compose
-- **最低 SDK**: 33 (Android 13)
+- **最低 SDK**: 26 (Android 8.0)
 - **目标 SDK**: 37
 - **依赖库**:
   - AndroidX Core KTX
@@ -46,7 +46,7 @@ app/
 
 - Android Studio Hedgehog 或更高版本
 - JDK 21
-- Android SDK 33+
+- Android SDK 26+
 
 ### 配置签名（Release 版本）
 

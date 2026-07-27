@@ -13,12 +13,24 @@ android {
         localProperties.load(FileInputStream(localPropertiesFile))
     }
 
+    // Support CI environment variables for keystore
+    val debugKeystoreFile = System.getenv("DEBUG_KEYSTORE_FILE") ?: ""
+    val debugKeystorePwd = System.getenv("DEBUG_KEYSTORE_PWD") ?: ""
+    val releaseKeystoreFile = System.getenv("RELEASE_KEYSTORE_FILE") ?: ""
+    val releaseKeystorePwd = System.getenv("RELEASE_KEYSTORE_PWD") ?: ""
+
     signingConfigs {
+        create("debug") {
+            storeFile = file(debugKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "") })
+            storePassword = debugKeystorePwd.ifEmpty { localProperties.getProperty("storePassword", "") }
+            keyAlias = localProperties.getProperty("keyAlias", "androiddebugkey")
+            keyPassword = debugKeystorePwd.ifEmpty { localProperties.getProperty("keyPassword", "") }
+        }
         create("release") {
-            storeFile = file(localProperties.getProperty("storeFile", ""))
-            storePassword = localProperties.getProperty("storePassword", "")
+            storeFile = file(releaseKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "") })
+            storePassword = releaseKeystorePwd.ifEmpty { localProperties.getProperty("storePassword", "") }
             keyAlias = localProperties.getProperty("keyAlias", "")
-            keyPassword = localProperties.getProperty("keyPassword", "")
+            keyPassword = releaseKeystorePwd.ifEmpty { localProperties.getProperty("keyPassword", "") }
         }
     }
 
@@ -29,13 +41,16 @@ android {
 
     defaultConfig {
         applicationId = "com.hdrd13.luminancewall"
-        minSdk = 33
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.1"
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

@@ -46,6 +46,19 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
+      - name: Setup Release Keystore
+        run: |
+          if [ -n "${{ secrets.RELEASE_KEYSTORE }}" ]; then
+            echo "Setting up release keystore from secrets"
+            mkdir -p keystore
+            echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 -d > keystore/release.keystore
+            echo "RELEASE_KEYSTORE_FILE=keystore/release.keystore" >> $GITHUB_ENV
+            echo "RELEASE_KEYSTORE_PWD=${{ secrets.RELEASE_KEYSTORE_PWD }}" >> $GITHUB_ENV
+          else
+            echo "No release keystore provided in secrets"
+            exit 1
+          fi
+
       - name: Update version in build.gradle.kts
         run: |
           VERSION="${{ steps.get_version.outputs.version }}"
@@ -142,6 +155,9 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
+        env:
+          RELEASE_KEYSTORE_FILE: ${{ env.RELEASE_KEYSTORE_FILE }}
+          RELEASE_KEYSTORE_PWD: ${{ env.RELEASE_KEYSTORE_PWD }}
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
