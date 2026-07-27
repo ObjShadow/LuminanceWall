@@ -20,7 +20,7 @@ android {
     val releaseKeystorePwd = System.getenv("RELEASE_KEYSTORE_PWD") ?: ""
 
     signingConfigs {
-        maybeCreate("debug") {
+        getByName("debug") {
             storeFile = file(debugKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "") })
             storePassword = debugKeystorePwd.ifEmpty { localProperties.getProperty("storePassword", "") }
             keyAlias = localProperties.getProperty("keyAlias", "androiddebugkey")
