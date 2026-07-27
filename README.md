@@ -1,54 +1,36 @@
 # LuminanceWall
 
-一个基于 Android 的动态壁纸应用，使用 Jetpack Compose 构建，支持实时着色器编辑和预设效果。
+Forked from [hdrd13/LuminanceWall](https://github.com/hdrd13/LuminanceWall)
 
-## 功能特性
+一个安卓上的 "Pride Luminance" 主题壁纸生成器，
+使用 Jetpack Compose 构建。
 
-- 🎨 **实时着色器编辑** - 内置编辑器可自定义着色器效果
-- 🌈 **预设效果库** - 提供多种精美的动态壁纸预设
-- 📱 **Jetpack Compose UI** - 现代化 Material Design 3 界面
-- 🎯 **边缘到边缘显示** - 沉浸式全屏体验
-- 🌓 **动态主题** - 支持系统深色/浅色模式
-- ⚡ **高性能渲染** - 优化的着色器引擎
+A "Pride Luminance" Themed Wallpaper Generator on Android，
+Built with Jetpack Compose.
 
-## 技术栈
+## 功能 Features
 
-- **语言**: Kotlin
-- **UI 框架**: Jetpack Compose
-- **架构**: Navigation Compose
-- **最低 SDK**: 26 (Android 8.0)
-- **目标 SDK**: 37
-- **依赖库**:
-  - AndroidX Core KTX
-  - AndroidX Lifecycle Runtime
-  - AndroidX Activity Compose
-  - AndroidX Compose Material3
-  - AndroidX Navigation Compose
-  - Kyant Liquid Glass & Shapes
+- 🎨 **实时颜色编辑** - 内置编辑器可自定义颜色
+- 📱 **Liquid Glass UI** - 基于Jetpack Compose
+- 🎯 **适配屏幕大小** - 沉浸式全屏体验
+- ⚡ **高性能渲染** - 优化的AGSL着色器引擎
 
-## 项目结构
+## For Developers
 
-```
-app/
-├── src/main/java/com/hdrd13/luminancewall/
-│   ├── MainActivity.kt          # 主活动入口
-│   ├── HomeScreen.kt            # 主屏幕界面
-│   ├── EditorScreen.kt          # 着色器编辑器界面
-│   ├── ShaderEngine.kt          # 着色器渲染引擎
-│   ├── PresetData.kt            # 预设效果数据
-│   ├── WallpaperUtils.kt        # 壁纸工具类
-│   └── ui/theme/                # 主题定义
-```
+- **SDK**: Kotlin
+- **UI**: Jetpack Compose
+- **Minimum SDK**: 26 (Android 8.0)
+- **Target SDK**: 37
 
-## 构建说明
+## 构建说明 Build Guide
 
-### 前置要求
+### 前置要求 Requirements
 
-- Android Studio Hedgehog 或更高版本
+- Android Studio Hedgehog or Higher
 - JDK 21
 - Android SDK 26+
 
-### 配置签名（Release 版本）
+### 配置签名（Release）Signature
 
 创建 `local.properties` 文件并配置签名信息：
 
@@ -59,32 +41,22 @@ keyAlias=your_key_alias
 keyPassword=your_key_password
 ```
 
-### 构建命令
+### 构建命令 Commands
 
 ```bash
-# 调试版本
+# Debug
 ./gradlew assembleDebug
 
-# 发布版本
+# Release
 ./gradlew assembleRelease
 ```
 
-生成的 APK 文件位于 `app/build/outputs/apk/`
+APK Generated in `app/build/outputs/apk/`
 
-## 使用说明
+## 许可证 License
 
-1. 安装应用后打开
-2. 浏览预设效果或点击编辑创建自定义壁纸
-3. 选择满意的效果后设置为壁纸
+MIT License
 
-## 许可证
+## 贡献 Contribute
 
-本项目采用 MIT 许可证
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
----
-
-**LuminanceWall** - 让你的手机屏幕焕发光芒 ✨
+Welcome Issues & Pull Requests！

@@ -52,7 +52,7 @@ const val AGSL_SHADER = """
         int colIndex = int(floor(uv.x * fCols));
         if (colIndex >= columnsCount) { colIndex = columnsCount - 1; }
 
-        float phaseShift = (colIndex < 3) ? (float(colIndex) * 0.15) : ((float(colIndex) + 3.5) * 0.15);
+        float phaseShift = (colIndex < 3) ? (float(colIndex) * 0.15) : ((float(colIndex) + 1.5) * 0.15);
         float yPos = fract(uv.y + phaseShift - time * 0.08);
 
         float countFloor = floor(colorCount);
@@ -87,13 +87,13 @@ const val AGSL_SHADER = """
         half3 finalColor = mix(colFloor, colCeil, half(blendCountSmooth));
 
         half luma = half(dot(finalColor, half3(0.2126, 0.7152, 0.0722)));
-        finalColor = mix(half3(luma), finalColor, half(1.2));
+        finalColor = mix(half3(luma), finalColor, half(0.9));
 
         half3 curved = finalColor * finalColor * (half3(3.0) - half3(2.0) * finalColor);
-        finalColor = mix(finalColor, curved, half(0.2));
+        finalColor = mix(finalColor, curved, half(0.15));
 
         float ign = interleavedGradientNoise(fragCoord);
-        half noise = half((ign - 0.5) * 0.08);
+        half noise = half((ign - 0.5) * 0.13);
         finalColor += half3(noise);
 
         return half4(clamp(finalColor, half3(0.0), half3(1.0)), 1.0);
