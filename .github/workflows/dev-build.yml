@@ -77,11 +77,6 @@ jobs:
           else
             ./gradlew assembleDebug --no-daemon
           fi
-        env:
-          DEBUG_KEYSTORE_FILE: ${{ env.DEBUG_KEYSTORE_FILE }}
-          DEBUG_KEYSTORE_PWD: ${{ env.DEBUG_KEYSTORE_PWD }}
-          RELEASE_KEYSTORE_FILE: ${{ env.RELEASE_KEYSTORE_FILE }}
-          RELEASE_KEYSTORE_PWD: ${{ env.RELEASE_KEYSTORE_PWD }}
 
       - name: Upload Debug APK
         if: github.event.inputs.build_type == 'debug'

@@ -21,13 +21,13 @@ android {
 
     signingConfigs {
         getByName("debug") {
-            storeFile = file(debugKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "") })
+            storeFile = file(debugKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "debug.keystore") })
             storePassword = debugKeystorePwd.ifEmpty { localProperties.getProperty("storePassword", "") }
             keyAlias = localProperties.getProperty("keyAlias", "androiddebugkey")
             keyPassword = debugKeystorePwd.ifEmpty { localProperties.getProperty("keyPassword", "") }
         }
         create("release") {
-            storeFile = file(releaseKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "") })
+            storeFile = file(releaseKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "release.keystore") })
             storePassword = releaseKeystorePwd.ifEmpty { localProperties.getProperty("storePassword", "") }
             keyAlias = localProperties.getProperty("keyAlias", "")
             keyPassword = releaseKeystorePwd.ifEmpty { localProperties.getProperty("keyPassword", "") }
