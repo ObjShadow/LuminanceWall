@@ -16,20 +16,22 @@ android {
     // Support CI environment variables for keystore
     val debugKeystoreFile = System.getenv("DEBUG_KEYSTORE_FILE") ?: ""
     val debugKeystorePwd = System.getenv("DEBUG_KEYSTORE_PWD") ?: ""
+    val debugKeystoreAlias = System.getenv("DEBUG_KEYSTORE_ALIAS") ?: ""
     val releaseKeystoreFile = System.getenv("RELEASE_KEYSTORE_FILE") ?: ""
     val releaseKeystorePwd = System.getenv("RELEASE_KEYSTORE_PWD") ?: ""
+    val releaseKeystoreAlias = System.getenv("RELEASE_KEYSTORE_ALIAS") ?: ""
 
     signingConfigs {
         getByName("debug") {
             storeFile = file(debugKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "debug.keystore") })
             storePassword = debugKeystorePwd.ifEmpty { localProperties.getProperty("storePassword", "") }
-            keyAlias = localProperties.getProperty("keyAlias", "androiddebugkey")
+            keyAlias = debugKeystoreAlias.ifEmpty { localProperties.getProperty("keyAlias", "androiddebugkey") }
             keyPassword = debugKeystorePwd.ifEmpty { localProperties.getProperty("keyPassword", "") }
         }
         create("release") {
             storeFile = file(releaseKeystoreFile.ifEmpty { localProperties.getProperty("storeFile", "release.keystore") })
             storePassword = releaseKeystorePwd.ifEmpty { localProperties.getProperty("storePassword", "") }
-            keyAlias = localProperties.getProperty("keyAlias", "")
+            keyAlias = releaseKeystoreAlias.ifEmpty { localProperties.getProperty("keyAlias", "") }
             keyPassword = releaseKeystorePwd.ifEmpty { localProperties.getProperty("keyPassword", "") }
         }
     }

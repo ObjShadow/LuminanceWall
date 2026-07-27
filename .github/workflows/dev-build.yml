@@ -51,6 +51,7 @@ jobs:
             echo "${{ secrets.DEBUG_KEYSTORE }}" | base64 -d > $HOME/.android/debug.keystore
             echo "DEBUG_KEYSTORE_FILE=$HOME/.android/debug.keystore" >> $GITHUB_ENV
             echo "DEBUG_KEYSTORE_PWD=${{ secrets.DEBUG_KEYSTORE_PWD }}" >> $GITHUB_ENV
+            echo "DEBUG_KEYSTORE_ALIAS=${{ secrets.DEBUG_KEYSTORE_ALIAS }}" >> $GITHUB_ENV
           else
             echo "No debug keystore provided, using default"
           fi
@@ -64,6 +65,7 @@ jobs:
             echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 -d > keystore/release.keystore
             echo "RELEASE_KEYSTORE_FILE=keystore/release.keystore" >> $GITHUB_ENV
             echo "RELEASE_KEYSTORE_PWD=${{ secrets.RELEASE_KEYSTORE_PWD }}" >> $GITHUB_ENV
+            echo "RELEASE_KEYSTORE_ALIAS=${{ secrets.RELEASE_KEYSTORE_ALIAS }}" >> $GITHUB_ENV
           else
             echo "No release keystore provided"
           fi
