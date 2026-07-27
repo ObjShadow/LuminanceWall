@@ -42,15 +42,46 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
+      - name: Setup Debug Keystore
+        if: github.event.inputs.build_type == 'debug'
+        run: |
+          if [ -n "${{ secrets.DEBUG_KEYSTORE }}" ]; then
+            echo "Setting up debug keystore from secrets"
+            mkdir -p $HOME/.android
+            echo "${{ secrets.DEBUG_KEYSTORE }}" | base64 -d > $HOME/.android/debug.keystore
+            echo "DEBUG_KEYSTORE_FILE=$HOME/.android/debug.keystore" >> $GITHUB_ENV
+            echo "DEBUG_KEYSTORE_PWD=${{ secrets.DEBUG_KEYSTORE_PWD }}" >> $GITHUB_ENV
+          else
+            echo "No debug keystore provided, using default"
+          fi
+
+      - name: Setup Release Keystore (Dev Build)
+        if: github.event.inputs.build_type == 'release'
+        run: |
+          if [ -n "${{ secrets.RELEASE_KEYSTORE }}" ]; then
+            echo "Setting up release keystore from secrets"
+            mkdir -p keystore
+            echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 -d > keystore/release.keystore
+            echo "RELEASE_KEYSTORE_FILE=keystore/release.keystore" >> $GITHUB_ENV
+            echo "RELEASE_KEYSTORE_PWD=${{ secrets.RELEASE_KEYSTORE_PWD }}" >> $GITHUB_ENV
+          else
+            echo "No release keystore provided"
+          fi
+
       - name: Build APK (${{ github.event.inputs.build_type }})
         run: |
           chmod +x gradlew
           if [ "${{ github.event.inputs.build_type }}" = "release" ]; then
-            echo "Building release version (without signing)"
-            ./gradlew assembleDebug --no-daemon
+            echo "Building release version"
+            ./gradlew assembleRelease --no-daemon
           else
             ./gradlew assembleDebug --no-daemon
           fi
+        env:
+          DEBUG_KEYSTORE_FILE: ${{ env.DEBUG_KEYSTORE_FILE }}
+          DEBUG_KEYSTORE_PWD: ${{ env.DEBUG_KEYSTORE_PWD }}
+          RELEASE_KEYSTORE_FILE: ${{ env.RELEASE_KEYSTORE_FILE }}
+          RELEASE_KEYSTORE_PWD: ${{ env.RELEASE_KEYSTORE_PWD }}
 
       - name: Upload Debug APK
         if: github.event.inputs.build_type == 'debug'
